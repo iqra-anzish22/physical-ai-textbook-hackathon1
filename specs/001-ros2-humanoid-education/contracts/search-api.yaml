@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  title: ROS 2 Education Documentation API
+  description: API for documentation site features like search and user progress tracking
+  version: 1.0.0
+
+paths:
+  /api/search:
+    get:
+      summary: Search documentation content
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Search query
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+          description: Maximum number of results to return
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: Unique identifier for the document
+                        title:
+                          type: string
+                          description: Title of the document
+                        content:
+                          type: string
+                          description: Snippet of content with search terms
+                        url:
+                          type: string
+                          description: URL to the full document
+                        score:
+                          type: number
+                          description: Relevance score
+        '400':
+          description: Invalid query parameter
+
+  /api/modules:
+    get:
+      summary: Get list of educational modules
+      responses:
+        '200':
+          description: List of modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: Module identifier
+                    title:
+                      type: string
+                      description: Module title
+                    description:
+                      type: string
+                      description: Module description
+                    chapters:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+                          title:
+                            type: string
+                          slug:
+                            type: string
+                    estimatedDuration:
+                      type: number
+                      description: Estimated time to complete in minutes
